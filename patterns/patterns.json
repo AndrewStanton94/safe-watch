@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "sites": {
+    "amazon": {
+      "matches": [
+        "*://*.amazon.co.uk/video/detail/*",
+        "*://*.amazon.com/video/detail/*",
+        "*://*.amazon.co.uk/gp/video/detail/*",
+        "*://*.amazon.com/gp/video/detail/*"
+      ],
+      "playing": {
+        "url_pattern": "/video/detail/",
+        "json_ld": true,
+        "selectors": [
+          "h1[data-automation-id='title']",
+          ".dv-node-dp-title h1",
+          "[data-testid='title']",
+          "h1._3B0HCMD7YdOZmm5bxjN-bN"
+        ]
+      }
+    }
+  }
+}

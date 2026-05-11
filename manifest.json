@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Safe Watch",
+  "version": "0.1.0",
+  "description": "Warns you about content triggers before you watch, powered by Does the Dog Die.",
+
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.amazon.co.uk/video/detail/*",
+        "*://*.amazon.com/video/detail/*",
+        "*://*.amazon.co.uk/gp/video/detail/*",
+        "*://*.amazon.com/gp/video/detail/*"
+      ],
+      "js": ["content/content-script.js"],
+      "css": ["content/overlay.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "permissions": ["storage", "alarms", "tabs"],
+
+  "host_permissions": [
+    "https://www.doesthedogdie.com/*",
+    "*://*.amazon.co.uk/video/*",
+    "*://*.amazon.com/video/*"
+  ],
+
+  "options_page": "options/options.html",
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.svg",
+      "48": "icons/icon48.svg",
+      "128": "icons/icon128.svg"
+    },
+    "default_title": "Safe Watch"
+  },
+
+  "icons": {
+    "16": "icons/icon16.svg",
+    "48": "icons/icon48.svg",
+    "128": "icons/icon128.svg"
+  }
+}

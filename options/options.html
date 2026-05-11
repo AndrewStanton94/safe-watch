@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safe Watch — Settings</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      color: #e8e8e8;
+      background: #111;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    h1 { font-size: 22px; font-weight: 700; margin: 0 0 4px; }
+    .tagline { color: #999; margin: 0 0 32px; font-size: 13px; }
+
+    section {
+      background: #1e1e1e;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    h2 { font-size: 15px; font-weight: 600; margin: 0 0 14px; color: #e8e8e8; }
+
+    label { display: block; margin-bottom: 6px; font-weight: 500; color: #e8e8e8; }
+
+    input[type="password"],
+    input[type="text"],
+    input[type="search"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #2a2a2a;
+      color: #e8e8e8;
+    }
+    input[type="search"] { padding-left: 32px; }
+    input:focus { outline: none; border-color: #4a90e2; box-shadow: 0 0 0 2px rgba(74,144,226,.25); }
+    input::placeholder { color: #555; }
+
+    .field-hint { font-size: 12px; color: #999; margin-top: 4px; }
+    .field-hint a { color: #5a9ff5; }
+
+    .radio-group { display: flex; flex-direction: column; gap: 10px; }
+    .radio-group label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+    .radio-group input[type="radio"] { margin-top: 2px; flex-shrink: 0; accent-color: #4a90e2; }
+    .radio-desc { font-size: 12px; color: #999; margin-top: 2px; }
+
+    .topics-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 6px 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      background: #2a2a2a;
+      color: #e8e8e8;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    button:hover { background: #333; }
+    button:disabled { opacity: 0.4; cursor: default; }
+    button.primary {
+      background: #1a73e8;
+      color: #fff;
+      border-color: #1a73e8;
+      font-weight: 500;
+    }
+    button.primary:hover { background: #1558b0; }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #555;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    #topics-container { max-height: 420px; overflow-y: auto; padding-right: 2px; }
+    #topics-container::-webkit-scrollbar { width: 6px; }
+    #topics-container::-webkit-scrollbar-track { background: transparent; }
+    #topics-container::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+    .topic-category { margin-bottom: 4px; }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 4px;
+      cursor: pointer;
+      border-radius: 6px;
+      user-select: none;
+    }
+    .category-header:hover { background: rgba(255,255,255,0.04); }
+
+    .category-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #999;
+    }
+
+    .category-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .category-count {
+      font-size: 11px;
+      color: #888;
+    }
+    .category-chevron {
+      font-size: 10px;
+      color: #888;
+      transition: transform 0.15s;
+      display: inline-block;
+    }
+    .category-chevron.collapsed { transform: rotate(-90deg); }
+
+    .category-items { padding-bottom: 4px; }
+    .category-items.collapsed { display: none; }
+
+    .topic-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .topic-item:last-child { border-bottom: none; }
+    .topic-item:hover { background: rgba(255,255,255,0.03); }
+    .topic-item input[type="checkbox"] { flex-shrink: 0; cursor: pointer; accent-color: #4a90e2; }
+    .topic-item label { margin: 0; font-weight: 400; cursor: pointer; font-size: 13px; color: #ccc; }
+    .topic-item.hidden { display: none; }
+
+    #topics-status { font-size: 13px; color: #888; }
+    #no-results { font-size: 13px; color: #888; padding: 12px 4px; display: none; }
+
+    .save-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+    #save-status { font-size: 13px; color: #4caf50; }
+    #save-status.error { color: #ef5350; }
+
+    .note { font-size: 12px; color: #999; margin: 0 0 12px; line-height: 1.5; }
+    .note strong { color: #bbb; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Safe Watch</h1>
+    <p class="tagline">Trigger warnings for what you watch, powered by Does the Dog Die.</p>
+
+    <section>
+      <h2>API Key</h2>
+      <label for="api-key">Does the Dog Die API Key</label>
+      <input type="password" id="api-key" placeholder="Paste your API key here" autocomplete="off" />
+      <p class="field-hint">
+        Get your API key from <a href="https://www.doesthedogdie.com" target="_blank">doesthedogdie.com</a>.
+        Stored locally — never sent anywhere except the Does the Dog Die API.
+      </p>
+    </section>
+
+    <section>
+      <h2>Warning Mode</h2>
+      <div class="radio-group">
+        <label>
+          <input type="radio" name="warning-mode" value="binary" />
+          <div>
+            Alert only
+            <div class="radio-desc">Show a simple "this title contains flagged content" notice — no spoilers.</div>
+          </div>
+        </label>
+        <label>
+          <input type="radio" name="warning-mode" value="specific" checked />
+          <div>
+            Show specifics
+            <div class="radio-desc">List the exact trigger categories that apply. More useful, but can itself reveal plot details.</div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Trigger Categories</h2>
+      <p class="note">
+        Check the categories you want to be warned about.
+        <strong>Note:</strong> The list builds up as you look up titles — visit a title on Prime Video first.
+      </p>
+      <div class="topics-toolbar">
+        <button id="btn-select-all">Select all</button>
+        <button id="btn-select-none">Select none</button>
+        <button id="btn-refresh-topics">Refresh list</button>
+        <span id="topics-status"></span>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="search" id="topic-search" placeholder="Search triggers…" autocomplete="off" />
+      </div>
+      <div id="topics-container">
+        <p style="color:#555;font-size:13px">Loading topics…</p>
+      </div>
+      <p id="no-results">No triggers match your search.</p>
+    </section>
+
+    <div class="save-row">
+      <button class="primary" id="btn-save">Save settings</button>
+      <button id="btn-clear-cache">Clear title cache</button>
+      <span id="save-status"></span>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
