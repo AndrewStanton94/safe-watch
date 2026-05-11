@@ -1,6 +1,6 @@
 const API_BASE = 'https://www.doesthedogdie.com';
 const REMOTE_PATTERNS_URL =
-  'https://raw.githubusercontent.com/[user]/safe-watch/main/patterns/patterns.json';
+  'https://raw.githubusercontent.com/AndrewStanton94/safe-watch/main/patterns/patterns.json';
 
 const CACHE_TTL_API = 7 * 24 * 60 * 60 * 1000;      // 7 days
 const CACHE_TTL_TOPICS = 7 * 24 * 60 * 60 * 1000;   // 7 days
